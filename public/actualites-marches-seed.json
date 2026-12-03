@@ -1,0 +1,143 @@
+{
+  "feedId": "marches-financiers",
+  "updatedAt": "2026-12-03T14:05:00+01:00",
+  "sourceLabel": "Édition hebdomadaire vérifiée",
+  "editions": [
+    {
+      "weekId": "2026-W49",
+      "periodLabel": "Semaine 49 · 30 nov. – 6 déc. 2026",
+      "mondayISO": "2026-11-30",
+      "sundayISO": "2026-12-06",
+      "generatedAt": "2026-12-03T14:05:00+01:00",
+      "headline": "Compte à rebours Fed & BCE : tensions sur les taux longs, rotation prudente face à l’IA et rachat d’actions massif chez Société Générale",
+      "regime": "Attente banques centrales & sélectivité sectorielle",
+      "sentiment": "neutre-prudent",
+      "executiveSummary": "Les marchés entament décembre dans une posture d’équilibre fragile après un mois de novembre volatil, les regards braqués sur le marathon des banques centrales (Fed le 9 décembre, BCE le 17 décembre). Une croissance américaine toujours vigoureuse (PIB T3 à 4,3 %) et une inflation sous-jacente tenace maintiennent les rendements souverains et le dollar à des niveaux élevés, tandis que l’Europe profite d’une légère détente de son inflation globale (3,7 % en novembre) mais surveille l’écart français. Côté actions, la rotation défensive pèse sur les mégacaps IA américaines alors que la cote européenne résiste, portée notamment par le plan de rachat d’actions de 1,25 Md€ de Société Générale.",
+      "keyMetrics": [
+        {
+          "label": "CAC 40",
+          "value": "~8 218 pts",
+          "trend": "Début déc. ferme après +2,3 % en nov.",
+          "tone": "up"
+        },
+        {
+          "label": "Inflation Zone Euro",
+          "value": "3,7 % (nov.)",
+          "trend": "Repli vs 4,0 % en oct. (3,9 % attendu)",
+          "tone": "down"
+        },
+        {
+          "label": "US Core PCE / PIB T3",
+          "value": "3,3 % · +4,3 %",
+          "trend": "Vigueur macro alimentant le risque taux Fed",
+          "tone": "up"
+        },
+        {
+          "label": "Taux Dépôt BCE",
+          "value": "2,50 % → 2,75 % ?",
+          "trend": "Hausse de +25 pb scrutée pour le 17 déc.",
+          "tone": "neutral"
+        },
+        {
+          "label": "EUR / USD",
+          "value": "1,10 – 1,11",
+          "trend": "Sous pression face à la vigueur du DXY",
+          "tone": "down"
+        },
+        {
+          "label": "Or & Pétrole",
+          "value": "Or < 4 000 $/oz",
+          "trend": "Or pénalisé par taux réels · Brut soutenu (Ormuz)",
+          "tone": "neutral"
+        }
+      ],
+      "sections": [
+        {
+          "category": "Banques centrales & Courbes de taux",
+          "summary": "La séquence décisive du 9 au 18 décembre concentre toutes les anticipations de taux terminaux pour 2027, dans un climat où les bonnes surprises macroéconomiques ravivent la crainte de conditions financières restrictives.",
+          "highlights": [
+            "Réserve fédérale (FOMC du 9 décembre) : la résilience de l’économie américaine (PIB T3 annualisé à 4,3 %, PCE Core d’octobre à 3,3 %) maintient la pression haussière sur les rendements Treasury 2 ans et 10 ans.",
+            "BCE (réunion du 17 décembre) : malgré l’accalmie de l’inflation globale en zone euro à 3,7 % en novembre, le consensus anticipe un tour de vis (+25 pb vers 2,75 %) ou un discours ferme lors de la publication des nouvelles projections macroéconomiques étendues jusqu’à 2029.",
+            "Marathon monétaire mondial : Banque du Canada (9 déc.), BNS (10 déc.), Riksbank (16 déc.), Banque d’Angleterre et Norges Bank (17 déc.) clôtureront l’année."
+          ]
+        },
+        {
+          "category": "Actions US, Europe & Vie des sociétés",
+          "summary": "Divergence marquée entre une tech américaine freinée par le débat sur la rentabilité des investissements IA et des indices européens soutenus par les financières et le retour de capital aux actionnaires.",
+          "highlights": [
+            "Wall Street & « AI Fatigue » : rotation vers les valeurs industrielles (Dow Jones résilient) tandis que le Nasdaq et Nvidia restent volatils sur fond de questionnements autour des CapEx IA et d’auditions réglementaires au Sénat américain.",
+            "Europe & Bourse de Paris : rebond de début de mois (+0,8 % sur le STOXX 600 / DAX, CAC 40 autour de 8 218 points) soutenu par le ralentissement de l’inflation européenne et le redressement manufacturier de la zone euro.",
+            "Opérations corporate phares à Paris : Société Générale lance un programme exceptionnel de rachat d’actions de 1,25 Md€ pour annulation (impact d’environ -30 pb sur le ratio CET1 au T4 2026, aval BCE obtenu) ; Scor dévoile son plan stratégique Uplift 2029 visant un RoE > 14 %."
+          ]
+        },
+        {
+          "category": "Changes (FX), Crédit & Dette souveraine",
+          "summary": "L’écart de croissance transatlantique continue de favoriser le billet vert, tandis que le marché obligataire européen discrimine davantage les signatures souveraines.",
+          "highlights": [
+            "Dollar américain (DXY) : maintenu proche de ses plus hauts annuels face au panier G10 grâce au différentiel de croissance et de portage réel en faveur des États-Unis.",
+            "EUR/USD autour de 1,10–1,11 : la devise unique peine à rebondir malgré la perspective d’une BCE vigilante.",
+            "Spread souverain français : les investisseurs conservent une prime de risque spécifique sur la dette française face à la contraction industrielle hexagonale et aux enjeux budgétaires."
+          ]
+        },
+        {
+          "category": "Matières premières, Énergie & Régulation",
+          "summary": "Les primes géopolitiques soutiennent l’énergie tandis que la hausse des taux réels pèse sur les métaux précieux.",
+          "highlights": [
+            "Pétrole & Fret énergétique : les cours du brut progressent en raison du regain de tensions maritimes et d’alertes sécuritaires autour du détroit d’Ormuz.",
+            "Métaux précieux : prise de bénéfices sur l’or qui repasse sous le seuil des 4 000 $/oz sous l’effet conjugué du dollar fort et de la tension sur les rendements réels.",
+            "Infrastructure monétaire : la BCE a publié le 2 décembre son rapport d’étape sur l’euro numérique, cadrant le lancement d’un pilote grandeur nature au second semestre 2027."
+          ]
+        }
+      ],
+      "catalysts": [
+        {
+          "date": "2026-12-04",
+          "title": "Rapport sur l’emploi américain (Non-Farm Payrolls) & PMI Services finaux",
+          "impact": "Jauge immédiate avant le FOMC : un marché de l’emploi trop tendu renforcerait les taux courts US."
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Décision de politique monétaire de la Fed (FOMC) & Banque du Canada",
+          "impact": "Catalyseur majeur pour la courbe des taux US, le DXY et la valorisation des valeurs de croissance."
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Décision monétaire de la Banque Nationale Suisse (BNS)",
+          "impact": "Arbitrages FX sur l’EUR/CHF et lecture croisée de la désinflation européenne."
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Réunion de la BCE (projections 2029) & Banque d’Angleterre (BoE)",
+          "impact": "Déterminant pour la courbe Euribor/Swap euro et le secteur bancaire européen."
+        }
+      ],
+      "interviewAngles": [
+        "Structuration Produits Structurés (Autocalls / Phoenix) : le maintien de taux euro élevés (~2,50–2,75 %) couplé aux forts retours aux actionnaires des banques européennes (ex. buyback de 1,25 Md€ de Société Générale) offre un portage et un budget optionnel attractifs pour structurer des Autocalls à barrière basse sur sous-jacents bancaires ou indices décrément.",
+        "QIS & Stratégies Quantitatives : la divergence marquée entre Tech/IA américaine volatile et rotation défensive/value crée un terrain propice aux stratégies QIS de dispersion actions et de Vol Carry à l’approche des événements binaires (FOMC du 9 déc. et BCE du 17 déc.).",
+        "Risque Taux & Souverain en salle : savoir mentionner l’écart macro zone euro vs France (inflation zone euro à 3,7 %, prime spécifique OAT) montre un suivi fin du risque de base et du coût de funding des émetteurs français."
+      ],
+      "sources": [
+        {
+          "title": "Investing.com — Récapitulatif marchés & Europe",
+          "domain": "investing.com"
+        },
+        {
+          "title": "Banque de France / BCE — Euro numérique & politique monétaire",
+          "domain": "banque-france.fr"
+        },
+        {
+          "title": "Bourse Direct — Rachat d’actions Société Générale (1,25 Md€)",
+          "domain": "boursedirect.fr"
+        },
+        {
+          "title": "Edmond de Rothschild — Hebdo Marchés, Taux & Or",
+          "domain": "edmond-de-rothschild.com"
+        },
+        {
+          "title": "MoneyVox / Boursorama — CAC 40 & macro zone euro",
+          "domain": "moneyvox.fr"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('jarvis-color-scheme') ?? 'dark';
+      } catch {}
+    </script>
+    <title>Jarvis — Assistant de Mathis</title>
+    <meta name="description" content="Assistant personnel centralisé de Mathis — Télécom Paris" />
+    <meta name="theme-color" content="#040812" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Jarvis" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="neural-sphere-bg" class="neural-sphere-bg" aria-hidden="true"></canvas>
+
+    <div class="cockpit-shell">
+      <!-- Navigation latérale épurée (iPad Paysage & PC) -->
+      <aside class="side-rail" aria-label="Navigation principale">
+        <div class="brand-lockup">
+          <div class="brand-reactor" aria-hidden="true"></div>
+          <span class="brand-name">Jarvis</span>
+        </div>
+
+        <nav class="rail-nav" aria-label="Rubriques">
+          <button type="button" class="nav-btn is-active" data-view="accueil">
+            <span>Accueil</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="planning">
+            <span>Emploi du temps</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="taches">
+            <span>Tâches</span>
+            <span class="nav-badge" id="badge-inbox-rail" hidden>0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="alternance">
+            <span>Alternance</span>
+            <span class="nav-badge is-amber" id="badge-alt-rail" hidden>0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="partiels">
+            <span>Partiels</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="actualite">
+            <span>Actualité</span>
+            <span class="nav-badge" id="badge-actu-rail" hidden>Nouveau</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="notes">
+            <span>Notes &amp; Journal</span>
+          </button>
+        </nav>
+
+        <div class="rail-footer">
+          <div class="profile-name">Mathis · Télécom Paris</div>
+        </div>
+      </aside>
+
+      <!-- Espace central épuré -->
+      <div class="workspace-column">
+        <header class="topbar">
+          <div class="topbar-spacer"></div>
+          <div class="toolbar topbar-actions">
+            <button type="button" class="pill-btn" id="btn-sync-now" title="Synchroniser les données">
+              <span class="sync-indicator" id="sync-dot" aria-hidden="true"></span>
+              <span id="sync-label">Mode local</span>
+            </button>
+
+            <button type="button" class="pill-btn is-accent" id="btn-open-jarvis-modal">
+              Parler à Jarvis
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn"
+              id="btn-open-settings"
+              aria-label="Ouvrir les réglages"
+              title="Réglages"
+            >
+              <span aria-hidden="true">⚙</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main-stage" class="main-stage" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Barre de navigation basse (iPad en écran partagé ou portrait) -->
+    <nav class="bottom-dock" aria-label="Navigation tactile">
+      <button type="button" class="dock-btn is-active" data-view="accueil">Accueil</button>
+      <button type="button" class="dock-btn" data-view="planning">Planning</button>
+      <button type="button" class="dock-btn" data-view="taches">Tâches</button>
+      <button type="button" class="dock-btn" data-view="alternance">Alternance</button>
+      <button type="button" class="dock-btn" data-view="partiels">Partiels</button>
+      <button type="button" class="dock-btn" data-view="actualite">Actualité</button>
+      <button type="button" class="dock-btn" data-view="notes">Notes</button>
+    </nav>
+
+    <!-- Modale Réglages -->
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <h1 id="settings-dialog-title">Réglages</h1>
+          <form method="dialog">
+            <button type="submit" value="close" class="icon-btn" aria-label="Fermer les réglages">✕</button>
+          </form>
+        </div>
+
+        <p class="dialog-lead">
+          Tes identifiants restent stockés uniquement sur ton appareil et ne sont jamais partagés.
+        </p>
+
+        <form id="settings-form" class="stack-form">
+          <fieldset class="field-group">
+            <legend>Synchronisation GitHub (dépôt privé)</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Compte GitHub</span>
+                <input type="text" id="cfg-owner" placeholder="matbouv" autocomplete="off" autofocus />
+              </label>
+              <label class="field">
+                <span>Nom du dépôt privé</span>
+                <input type="text" id="cfg-repo" placeholder="mon-assistant" autocomplete="off" />
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Branche</span>
+                <input type="text" id="cfg-branch" placeholder="main" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Jeton d'accès GitHub</span>
+                <input type="password" id="cfg-gh-token" placeholder="Coller ton jeton ici…" autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Intelligence artificielle (Google Gemini)</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Clé API Gemini</span>
+                <input type="password" id="cfg-gemini-key" placeholder="Coller ta clé API…" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Modèle</span>
+                <select id="cfg-gemini-model">
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Équilibré)</option>
+                  <option value="gemini-4-argon">Gemini 4 Argon (Approfondi)</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon (Maximum)</option>
+                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Léger (Ultra-rapide)</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="install-tip">
+            <strong>Installer sur l'iPad :</strong> dans Safari, touche <em>Partager</em> puis
+            <strong>« Sur l'écran d'accueil »</strong> pour l'ouvrir en plein écran comme une application native.
+          </div>
+
+          <div class="dialog-actions">
+            <button type="button" class="ghost-btn" id="btn-cancel-settings">Annuler</button>
+            <button type="submit" class="primary-btn">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Modale Validation Calendrier Apple (.ics) -->
+    <dialog id="ics-dialog" closedby="any" aria-labelledby="ics-dialog-title">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <h1 id="ics-dialog-title">Ajouter au Calendrier Apple</h1>
+          <form method="dialog">
+            <button type="submit" value="cancel" class="icon-btn" aria-label="Fermer">✕</button>
+          </form>
+        </div>
+
+        <p class="dialog-lead">Vérifie les détails du créneau avant de l'envoyer vers ton calendrier :</p>
+
+        <form id="ics-form" class="stack-form">
+          <label class="field">
+            <span>Titre</span>
+            <input type="text" id="ics-title" required />
+          </label>
+          <div class="grid-3">
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="ics-date" required />
+            </label>
+            <label class="field">
+              <span>Heure</span>
+              <input type="time" id="ics-time" value="09:00" required />
+            </label>
+            <label class="field">
+              <span>Durée (minutes)</span>
+              <input type="number" id="ics-duration" value="60" min="15" step="15" required />
+            </label>
+          </div>
+          <label class="field">
+            <span>Salle ou lieu (facultatif)</span>
+            <input type="text" id="ics-location" placeholder="Ex. Amphi Thévenin — Télécom Paris" />
+          </label>
+          <label class="field">
+            <span>Notes (facultatif)</span>
+            <textarea id="ics-description" rows="2"></textarea>
+          </label>
+
+          <div class="dialog-actions">
+            <button type="button" class="ghost-btn" id="btn-cancel-ics" autofocus>Annuler</button>
+            <button type="submit" class="primary-btn">Ouvrir dans Calendrier Apple</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Modale Discussion avec Jarvis -->
+    <dialog id="jarvis-modal" closedby="any" aria-labelledby="jarvis-modal-title">
+      <div class="dialog-panel is-chat-modal">
+        <div class="dialog-head">
+          <h1 id="jarvis-modal-title">Jarvis</h1>
+          <div class="row-actions">
+            <button type="button" class="ghost-btn" id="btn-reset-chat">Effacer</button>
+            <form method="dialog">
+              <button type="submit" value="close" class="icon-btn" aria-label="Fermer">✕</button>
+            </form>
+          </div>
+        </div>
+        <div class="jarvis-messages" id="jarvis-messages-modal"></div>
+        <form class="jarvis-composer" id="jarvis-form-modal">
+          <label for="jarvis-input-modal" class="sr-only">Message à Jarvis</label>
+          <textarea
+            id="jarvis-input-modal"
+            rows="2"
+            placeholder="Pose une question, demande un plan de révision ou un conseil…"
+            autofocus
+          ></textarea>
+          <button type="submit" class="primary-btn">Envoyer</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Modale Polyvalente Résultats (Clôture, Entretien, Rétroplanning, Quiz) -->
+    <dialog id="result-dialog" closedby="any" aria-labelledby="result-dialog-title">
+      <div class="dialog-panel is-result-modal">
+        <div class="dialog-head">
+          <h1 id="result-dialog-title">Résultat</h1>
+          <form method="dialog">
+            <button type="submit" value="close" class="icon-btn" aria-label="Fermer">✕</button>
+          </form>
+        </div>
+        <div id="result-dialog-body" class="result-dialog-body"></div>
+      </div>
+    </dialog>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

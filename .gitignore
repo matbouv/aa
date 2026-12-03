@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/veille-agent-seed.json
+scripts/sync-agent-veille.mjs
+.env
+.env.*
+.DS_Store
+Thumbs.db
